@@ -4,6 +4,17 @@
 
 打开就是王勃的《滕王阁序》。从顶部的插画卡片选篇，点一句原文，就能对照画面、译意和赏析。文字、字音和图片均在本地。
 
+## 下载安装
+
+[源语书斋 1.0.0](https://github.com/kobeyk/yuan-yu-app/releases/tag/1.0.0) 提供两个安装包，安装后无需 Node.js。
+
+| 设备 | 下载与安装 |
+| --- | --- |
+| Windows x64 | [下载 Windows 安装程序](https://github.com/kobeyk/yuan-yu-app/releases/download/1.0.0/Yuanyu-1.0.0-Windows-x64-Setup.exe)，双击后按中文向导安装。 |
+| Apple 芯片 Mac，macOS 13 及以上 | [下载 macOS 磁盘映像](https://github.com/kobeyk/yuan-yu-app/releases/download/1.0.0/Yuanyu-1.0.0-macOS-arm64.dmg)，打开后将「源语书斋」拖到 Applications 文件夹。 |
+
+Windows 安装包未签名。Mac 应用采用本地签名，未经 Apple 公证。系统可能提示无法验证开发者。可下载 [SHA-256 校验文件](https://github.com/kobeyk/yuan-yu-app/releases/download/1.0.0/SHA256SUMS.txt)核对安装包。
+
 ![滕王阁序阅读页](doc/02-原型图/01-逐篇阅读/01-滕王阁序.png)
 
 ## 使用
@@ -31,24 +42,23 @@ npm start
 
 ## 打包桌面应用
 
-安装依赖后，在 `src` 目录执行对应平台的命令。首次打包需要联网下载打包工具和运行时，再次打包会覆盖同平台、同架构的输出目录。运行打包好的应用无需安装 Node.js。
+安装依赖后，在 `src` 目录执行对应平台的命令。首次打包需要联网下载打包工具和运行时，再次打包会覆盖同平台、同架构的输出目录。
 
 ### macOS
 
 ```sh
-npm run package:mac
+npm run installer:mac
 ```
 
-在 Mac 上打包后，双击输出目录中的 `源语书斋.app`。以 Apple 芯片为例，完整路径为 `src/dist/源语书斋-darwin-arm64/源语书斋.app`。应用采用本地签名，详见[图标与打包说明](doc/04-视觉设计/应用图标.md)。
+在 Mac 上运行，脚本会生成当前架构的应用、执行本地签名，并在 `src/dist/release` 下创建和校验 DMG。只需应用目录时可运行 `npm run package:mac`。详见[图标与打包说明](doc/04-视觉设计/应用图标.md)。
 
 ### Windows（x64）
 
 ```powershell
-npm run prepare-data
-npm exec --yes --package=@electron/packager@20.3.1 -- electron-packager . --platform=win32 --arch=x64 --icon=assets/icon.ico --out=dist --ignore="^/scripts" --overwrite
+npm run installer:win
 ```
 
-打开 `src/dist/源语书斋-win32-x64` 文件夹，双击 `源语书斋.exe` 即可运行。复制到其他 Windows 电脑时，请保留整个文件夹，程序需要用到其中的资源和运行库。
+构建安装包需要 NSIS 3，请先确认终端能运行 `makensis`。脚本将生成的安装程序放在 `src/dist/release` 中。只需应用目录时可运行 `npm run package:win`，然后打开 `src/dist/源语书斋-win32-x64` 文件夹，双击 `源语书斋.exe`。复制应用目录时请保留其中的资源和运行库。
 
 ## 项目文件
 
