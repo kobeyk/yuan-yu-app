@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'"
+    />
+    <title>源语书斋</title>
+    <link rel="icon" type="image/png" sizes="64x64" href="assets/icon-tab.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="data/works.js"></script>
+    <script defer src="icons.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <div id="app">
+      <main>
+        <header id="toolbar"></header>
+        <nav id="switcher" aria-label="快速切换篇目">
+          <button
+            class="move"
+            data-action="move"
+            data-value="-1"
+            aria-label="向前浏览篇目"
+            title="向前浏览篇目"
+          ></button>
+          <div id="strip"></div>
+          <button
+            class="move"
+            data-action="move"
+            data-value="1"
+            aria-label="向后浏览篇目"
+            title="向后浏览篇目"
+          ></button>
+        </nav>
+        <div id="columns">
+          <article id="page" tabindex="0" aria-label="完整原文"></article>
+          <aside id="notes" aria-label="随文图解">
+            <section id="picture"></section>
+            <section id="explanation" aria-live="polite"></section>
+            <section id="context"></section>
+          </aside>
+        </div>
+      </main>
+    </div>
+    <dialog id="catalog" aria-labelledby="catalog-title">
+      <div class="catalog-head">
+        <h2 id="catalog-title">全部篇目</h2>
+        <small id="work-count"></small>
+        <button class="dismiss" aria-label="关闭篇目" data-action="dismiss">×</button>
+      </div>
+      <nav id="toc" aria-label="按顺序选择篇目"></nav>
+    </dialog>
+    <dialog id="gallery" aria-label="看图读文">
+      <div id="expanded"></div>
+      <div class="verse-row">
+        <p id="verse" aria-live="polite"></p>
+        <button id="toggle-verse" data-action="toggle-verse" aria-controls="verse"></button>
+      </div>
+      <button class="close" aria-label="关闭大图" data-action="close" autofocus>×</button>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "name": "yuan-yu-app",
+  "productName": "源语书斋",
+  "description": "二十四篇经典诗文的离线图文阅读器",
+  "version": "0.1.0",
+  "private": true,
+  "main": "main.cjs",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "prepare-data": "node scripts/prepare-data.cjs",
+    "prestart": "npm run prepare-data",
+    "start": "node -e \"delete process.env.ELECTRON_RUN_AS_NODE; require('electron/cli.js')\" electron .",
+    "test": "npm run prepare-data && node --test scripts/reader.test.cjs",
+    "package:mac": "npm run prepare-data && npm exec --yes --package=@electron/packager@20.3.1 -- electron-packager . --platform=darwin --out=dist --app-bundle-id=com.kobeyk.yuanyu --icon=assets/icon.icns --ignore=^/scripts --overwrite",
+    "postpackage:mac": "APP=\"dist/源语书斋-darwin-$(node -p process.arch)/源语书斋.app\" && codesign --force --deep --timestamp=none --sign - \"$APP\" && codesign --verify --deep --strict \"$APP\""
+  },
+  "devDependencies": {
+    "electron": "45.8.2"
+  }
+}
